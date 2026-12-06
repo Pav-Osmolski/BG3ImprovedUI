@@ -222,4 +222,242 @@
 
     </ControlTemplate>
 
+    <!-- DeViLhoOD: compact class panel derived from supplied native Patch 8 template. -->
+    <ControlTemplate x:Key="DVH_CompactClassPanelTemplate">
+        <Grid x:Name="classPanel">
+            <DockPanel VerticalAlignment="Top" Height="{StaticResource gameplayPanelHeight}" Width="1284">
+                <b:Interaction.Triggers>
+                    <b:EventTrigger EventName="Loaded">
+                        <b:InvokeCommandAction Command="{Binding DataContext.SetupClassesLoopingCommand, RelativeSource={RelativeSource AncestorType={x:Type ls:UIWidget}}}" CommandParameter="Available"/>
+                        <!-- Tutorial UI Event - Multiclass-->
+                        <b:InvokeCommandAction Command="{Binding DataContext.TutorialEvent, RelativeSource={RelativeSource AncestorType={x:Type ls:UIWidget}}}" CommandParameter="903e0cfe-5bf3-42c3-95ad-869318c638b5"/>
+                    </b:EventTrigger>
+                    <b:EventTrigger EventName="Unloaded">
+                        <b:InvokeCommandAction Command="{Binding DataContext.SetClassDetailsOpenCommand, RelativeSource={RelativeSource AncestorType={x:Type ls:UIWidget}}}" CommandParameter="{StaticResource FalseValue}"/>
+                    </b:EventTrigger>
+                </b:Interaction.Triggers>
+
+                <StackPanel DockPanel.Dock="Top">
+
+                    <Image Source="{StaticResource IconClass}" Stretch="None" Margin="0,64,0,0"/>
+                    <TextBlock x:Name="panelTitle" ls:TextBlockFormatter.SourceText="{Binding Source=h32d1c528g0dfbg4751ga413g275e6d7ba4c3, Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource PanelHeaderText}"/>
+
+                    <TextBlock x:Name="addClassDescription" Visibility="Collapsed" ls:TextBlockFormatter.SourceText="{Binding Source=h5207e327g4302g4910gaf8cgc2e27cc1b248, Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource PanelDescriptionText}" Margin="0,20,0,20"/>
+
+                    <ls:LSScrollViewer Style="{StaticResource gameplayPanelScrollViewerStyle}"  Height="Auto" MaxHeight="480" VerticalScrollBarVisibility="Auto" Visibility="{Binding SelectableClasses.Count, Converter={StaticResource CountToVisibilityConverter}, FallbackValue=Collapsed}">
+                        <StackPanel Style="{StaticResource gameplayScrolledStackPanelStyle}">
+
+                            <!-- Class selector -->
+                            <ListBox x:Name="classList"  ItemTemplate="{StaticResource ClassIconTemplate}" ItemsSource="{Binding SelectableClasses}" ItemContainerStyle="{StaticResource CCIconTextListBoxItemStyle}" SelectedItem="{Binding SelectedClass}" Style="{StaticResource gameplayIconGridStyle}"/>
+
+                        </StackPanel>
+                    </ls:LSScrollViewer>
+
+                    <ls:LSScrollViewer Style="{StaticResource gameplayPanelScrollViewerStyle}"  Height="Auto" MaxHeight="360" VerticalScrollBarVisibility="Auto" Visibility="{Binding SelectableMultiClasses.Count, Converter={StaticResource CountToVisibilityConverter}, FallbackValue=Collapsed}">
+                        <StackPanel Style="{StaticResource gameplayScrolledStackPanelStyle}">
+
+                            <!-- MultiClass selector -->
+                            <ListBox x:Name="multiclassList" ItemTemplate="{StaticResource ReducedClassIconTemplate}" ItemsSource="{Binding SelectableMultiClasses}" SelectedItem="{Binding SelectedMultiClass}" Style="{StaticResource gameplayIconGridStyle}" Width="920">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource CCIconTextListBoxItemStyle}">
+                                        <Setter Property="IsEnabled" Value="True"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding DataContext.Level, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0, RelativeSource={RelativeSource Self}}" Value="True">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                            </ListBox>
+
+                        </StackPanel>
+                    </ls:LSScrollViewer>
+                </StackPanel>
+
+                <ls:LSScrollViewer Style="{StaticResource gameplayPanelScrollViewerStyle}" Height="Auto" VerticalScrollBarVisibility="Auto" Margin="100,0,88,52">
+                    <StackPanel Style="{StaticResource gameplayScrolledStackPanelStyle}">
+
+                        <!-- Name and description -->
+                        <Grid Margin="0,40,0,0">
+                            <TextBlock x:Name="ClassName" Style="{StaticResource PanelHeaderText}" TextAlignment="Center" VerticalAlignment="Bottom"/>
+
+                            <Control Template="{StaticResource classDetailsButtonTemplate}"/>
+                        </Grid>
+
+                        <TextBlock x:Name="ClassDescription" Style="{StaticResource PanelDescriptionText}" Margin="0,10,0,0"/>
+
+                        <!-- Spells -->
+                        <ItemsControl x:Name="Spells" ItemsSource="{Binding FilteredItems, ElementName=ClassSpellSelectors}" ItemTemplate="{StaticResource SpellSelectorPreviewTemplate}" Visibility="{Binding FilteredItems.Count, ElementName=ClassSpellSelectors, Converter={StaticResource CountToVisibilityConverter}}"/>
+
+                        <!-- Actions / Cantrips -->
+                        <!-- Note this is ProgressionSpellsTemplate but without the Spells as they are shown in preparableSpells next (only a sample of total spells are shown as requested by design) -->
+                        <ItemsControl x:Name="featureSpells" ItemsSource="{Binding FilteredItems, ElementName=ClassProgressions}" Margin="0,20,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <ContentControl Template="{StaticResource ShowSpellsTemplate}" DataContext="{Binding Features.Actions}" Content="{Binding Source='h7ba895aaga020g4cf0g9ec0g6a98f5eaaa3c', Converter={StaticResource TranslatedStringConverter}}"/>
+                                        <ContentControl Template="{StaticResource ShowSpellsTemplate}" DataContext="{Binding Features.Cantrips}" Content="{Binding Source='h7d02199dg44ecg4a1egbcacg9cc1cec197b3', Converter={StaticResource TranslatedStringConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <ContentControl x:Name="FinalCantripList" Template="{StaticResource NewItemStripTemplate}" Visibility="Collapsed">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock ls:TextBlockFormatter.SourceText="{Binding Source='h7d02199dg44ecg4a1egbcacg9cc1cec197b3', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"/>
+                                <ItemsControl Style="{StaticResource SpellSelectorItemControlStyle}" ItemsSource="{Binding ProgressionCantrips}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </ContentControl>
+
+                        <ContentControl x:Name="FinalActionList" Template="{StaticResource NewItemStripTemplate}" Visibility="Collapsed">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock ls:TextBlockFormatter.SourceText="{Binding Source='h7ba895aaga020g4cf0g9ec0g6a98f5eaaa3c', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"/>
+                                <ItemsControl Style="{StaticResource SpellSelectorItemControlStyle}" ItemsSource="{Binding ProgressionActions}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </ContentControl>
+
+                        <ContentControl x:Name="FinalSpellList" Template="{StaticResource NewItemStripTemplate}" Visibility="Collapsed">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock ls:TextBlockFormatter.SourceText="{Binding Source='h2975f9c0gc2aag47d9ga3b3g3dd5171b9bf4', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"/>
+                                <ItemsControl Style="{StaticResource SpellSelectorItemControlStyle}" ItemsSource="{Binding ProgressionFinalSpells}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </ContentControl>
+
+                        <ContentControl x:Name="FinalSpellListLimited" Template="{StaticResource NewItemStripTemplate}" Visibility="Collapsed">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock ls:TextBlockFormatter.SourceText="{Binding Source='h2975f9c0gc2aag47d9ga3b3g3dd5171b9bf4', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                    <!-- New WIP design is to just show 4-6 spells from the available set -->
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding ProgressionFinalSpells[0].Spell}"/>
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding ProgressionFinalSpells[1].Spell}"/>
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding ProgressionFinalSpells[2].Spell}"/>
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding ProgressionFinalSpells[3].Spell}"/>
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding ProgressionFinalSpells[4].Spell}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </ContentControl>
+
+                        <!-- Preparable spells -->
+                        <ls:LSNineSliceImage x:Name="preparableSpells" Padding="50,0,50,40" Slices="100,80,100,80" MinWidth="388" MaxWidth="1000" MinHeight="200" ImageSource="{StaticResource DetailsBoxSmall}" Visibility="{Binding SpellPrepare.Preparable.Count, Converter={StaticResource CountToVisibilityConverter}}" HorizontalAlignment="Center" Margin="0,20,0,0">
+                            <StackPanel>
+                                <TextBlock ls:TextBlockFormatter.SourceText="{Binding Source='h2975f9c0gc2aag47d9ga3b3g3dd5171b9bf4', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                    <!-- New WIP design is to just show 4-6 spells from the available set -->
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding SpellPrepare.Preparable[0].Spell}"/>
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding SpellPrepare.Preparable[1].Spell}"/>
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding SpellPrepare.Preparable[2].Spell}"/>
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding SpellPrepare.Preparable[3].Spell}"/>
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding SpellPrepare.Preparable[4].Spell}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </ls:LSNineSliceImage>
+
+                        <ContentControl x:Name="preparableSpellsLevelUp" Template="{StaticResource NewItemStripTemplate}" Visibility="Collapsed">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock ls:TextBlockFormatter.SourceText="{Binding Source='h2975f9c0gc2aag47d9ga3b3g3dd5171b9bf4', Converter={StaticResource TranslatedStringConverter}}" HorizontalAlignment="Center"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                    <!-- New WIP design is to just show 4-6 spells from the available set -->
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding SpellPrepare.Preparable[0].Spell}"/>
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding SpellPrepare.Preparable[1].Spell}"/>
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding SpellPrepare.Preparable[2].Spell}"/>
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding SpellPrepare.Preparable[3].Spell}"/>
+                                    <Control Template="{StaticResource SpellIconTemplate}" DataContext="{Binding SpellPrepare.Preparable[4].Spell}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </ContentControl>
+
+                        <!-- Class features -->
+                        <ContentControl x:Name="ClassFeatures" Template="{DynamicResource ShowFeaturesTemplate}" DataContext="{Binding ProgressionData.ClassProgression.Other}" Content="{Binding Source='h4c3d6eacgf0adg4c31gb11ag3d4736a7fac3', Converter={StaticResource TranslatedStringConverter}}" Visibility="{Binding Count, Converter={StaticResource CountToVisibilityConverter}}" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+
+                        <!-- For Ranger (move to Class Features?) -->
+                        <ItemsControl x:Name="RangerClassPassives" ItemsSource="{Binding FilteredItems, ElementName=ClassPassiveFeatures}" ItemTemplate="{StaticResource ProgressionSpellsTemplate}" Visibility="{Binding FilteredItems.Count, ElementName=ClassPassiveFeatures, Converter={StaticResource CountToVisibilityConverter}}" Margin="0,20,0,0"/>
+
+                        <!-- Subclass -->
+                        <ContentControl x:Name="Subclasses" ContentTemplate="{StaticResource SubclassesTemplate}" Content="{Binding .}" Visibility="Collapsed"/>
+                    </StackPanel>
+
+                </ls:LSScrollViewer>
+
+            </DockPanel>
+
+            <ls:LSButton x:Name="CancelButton"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Bottom"
+                         Margin="0,0,0,60"
+                         Command="{Binding DataContext.SelectFirstUsedClass, RelativeSource={RelativeSource AncestorType={x:Type ls:UIWidget}}}"
+                         Visibility="Collapsed"
+                         Style="{StaticResource SmallRedButtonStyle}"
+                         Content="{Binding Source=h675a55aegd07cg4ab0g862dg0c564197d478, Converter={StaticResource TranslatedStringConverter}}">
+                <b:Interaction.Triggers>
+                    <b:EventTrigger EventName="Click">
+                        <b:ChangePropertyAction TargetName="gameplayTabs" PropertyName="SelectedItem" Value="{Binding ElementName=levelupTab}" />
+                    </b:EventTrigger>
+                </b:Interaction.Triggers>
+            </ls:LSButton>
+
+        </Grid>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding ParentState, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ls:UIWidget}}}" Value="CharacterLevelUp">
+                <Setter TargetName="ClassFeatures" Property="Template" Value="{StaticResource LevelUpShowFeaturesTemplate}"/>
+                <Setter TargetName="ClassFeatures" Property="Margin" Value="0"/>
+                <Setter TargetName="Spells" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="featureSpells" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="RangerClassPassives" Property="Margin" Value="0"/>
+                <Setter TargetName="Subclasses" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="FinalCantripList" Property="Visibility" Value="{Binding ProgressionCantrips.Count, Converter={StaticResource CountToVisibilityConverter}}"/>
+                <Setter TargetName="FinalActionList" Property="Visibility" Value="{Binding ProgressionActions.Count, Converter={StaticResource CountToVisibilityConverter}}"/>
+                <Setter TargetName="FinalSpellList" Property="Visibility" Value="{Binding ProgressionFinalSpells.Count, Converter={StaticResource CountToVisibilityConverter}}"/>
+                <Setter TargetName="FinalSpellListLimited" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="preparableSpells" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="preparableSpellsLevelUp" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="CancelButton" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+
+            <DataTrigger Binding="{Binding SelectedClass, Converter={StaticResource NullToBoolFalseConverter}}" Value="True">
+                <Setter TargetName="ClassName" Property="ls:TextBlockFormatter.SourceText" Value="{Binding SelectedClass.Name}"/>
+                <Setter TargetName="ClassDescription" Property="ls:TextBlockFormatter.SourceText" Value="{Binding SelectedClass.Description}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding SelectedMultiClass, Converter={StaticResource NullToBoolFalseConverter}}" Value="True">
+                <Setter TargetName="ClassName" Property="ls:TextBlockFormatter.SourceText" Value="{Binding SelectedMultiClass.Name}"/>
+                <Setter TargetName="ClassDescription" Property="ls:TextBlockFormatter.SourceText" Value="{Binding SelectedMultiClass.Description}"/>
+            </DataTrigger>
+
+            <DataTrigger Binding="{Binding SelectedMultiClass.Level}" Value="0">
+                <Setter TargetName="panelTitle" Property="ls:TextBlockFormatter.SourceText" Value="{Binding Source='hcbc3c9a8g9e80g4139g952bga971015c1f41', Converter={StaticResource TranslatedStringConverter}}"/>
+                <Setter TargetName="addClassDescription" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+
+            <!-- Choose what information is shown on this panel -->
+            <!-- On CC Class Panel -->
+            <DataTrigger Binding="{Binding SelectedClass.IDString}" Value="Wizard">
+                <Setter TargetName="FinalCantripList" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="FinalActionList" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="FinalSpellList" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="FinalSpellListLimited" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="preparableSpells" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="preparableSpellsLevelUp" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+
+            <!-- On LevelUp (multi)Class Panel -->
+            <DataTrigger Binding="{Binding SelectedMultiClass.IDString}" Value="Ranger">
+                <Setter TargetName="FinalCantripList" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="FinalActionList" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="FinalSpellList" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="FinalSpellListLimited" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding SelectedMultiClass.IDString}" Value="Wizard">
+                <Setter TargetName="FinalSpellList" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="FinalSpellListLimited" Property="Visibility" Value="{Binding ProgressionFinalSpells.Count, Converter={StaticResource CountToVisibilityConverter}}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding SelectedMultiClass.IDString}" Value="Druid">
+                <Setter TargetName="FinalSpellList" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="FinalSpellListLimited" Property="Visibility" Value="{Binding ProgressionFinalSpells.Count, Converter={StaticResource CountToVisibilityConverter}}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding SelectedMultiClass.IDString}" Value="Cleric">
+                <Setter TargetName="FinalSpellList" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="FinalSpellListLimited" Property="Visibility" Value="{Binding ProgressionFinalSpells.Count, Converter={StaticResource CountToVisibilityConverter}}"/>
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
 </ResourceDictionary>

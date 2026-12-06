@@ -311,7 +311,7 @@
                         <!-- MOD END -->
 
                         <DataTrigger Binding="{Binding ElementName=gameplayTabs, Path=SelectedItem.Tag}" Value="class">
-                            <Setter TargetName="gameplayPanel" Property="Template" Value="{StaticResource classPanelTemplate}"/>
+                            <Setter TargetName="gameplayPanel" Property="Template" Value="{StaticResource DVH_CompactClassPanelTemplate}"/>
                         </DataTrigger>
 
                         <DataTrigger Binding="{Binding ElementName=gameplayTabs, Path=SelectedItem.Tag}" Value="subclass">

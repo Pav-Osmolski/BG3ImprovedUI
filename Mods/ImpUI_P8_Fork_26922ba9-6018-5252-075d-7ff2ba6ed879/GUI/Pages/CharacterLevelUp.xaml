@@ -16,9 +16,9 @@
     <ls:UIWidget.Resources>
         <ResourceDictionary>
 
-            <!-- <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="../Library/CCLib_k.xaml"/>
-            </ResourceDictionary.MergedDictionaries> -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Library/DVH_KeyboardLayouts.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
 
             <DataTemplate x:Key="HPTooltipTooltip">
                 <TextBlock ls:TextBlockFormatter.SourceText="{Binding Source=h5702bcfbg5b6bg4c6cga370gbabede69cf41, Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource TooltipBaseTextStyle}"/>
@@ -1156,7 +1156,7 @@ ConverterParameter=0}" Value="True"/>
                             <Condition Binding="{Binding SelectedMultiClass.Level}" Value="0"/>
                         </MultiDataTrigger.Conditions>
 
-                        <Setter TargetName="gameplayPanel" Property="Template" Value="{StaticResource classPanelTemplate}"/>
+                        <Setter TargetName="gameplayPanel" Property="Template" Value="{StaticResource DVH_CompactClassPanelTemplate}"/>
 
                     </MultiDataTrigger>
 
@@ -1445,7 +1445,7 @@ ConverterParameter=0}" Value="True"/>
 
                     <DataTrigger Binding="{Binding ElementName=gameplayTabs, Path=SelectedItem.Tag}" Value="spellprep">
 
-                        <Setter TargetName="gameplayPanel" Property="Template" Value="{StaticResource spellPrepTemplate}"/>
+                        <Setter TargetName="gameplayPanel" Property="Template" Value="{StaticResource DVH_BoundedSpellPrepTemplate}"/>
 
                     </DataTrigger>
 

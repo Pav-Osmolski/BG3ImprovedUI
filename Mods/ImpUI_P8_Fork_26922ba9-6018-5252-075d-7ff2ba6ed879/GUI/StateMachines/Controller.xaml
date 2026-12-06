@@ -127,25 +127,9 @@
             </ls:State.Events>
         </ls:State>
 
-        <!--STATE: CharacterChangeAppearance -->
-        <ls:State Name = "CharacterChangeAppearance" HideStatesBelow = "True" DisableStatesBelow = "True" IsModal="True" IsModalCameraControlAllowed="True" Layout = "Player" Owner = "Player" ForceSplitscreen="True">
-            <!-- <ls:State.Widgets>
-                <ls:StateWidget Filename="AlwaysOnTopOverlay.xaml" Layer="MessageBox"/>
-                <ls:StateWidget Filename="Notification_c.xaml" Layer="Notifications"/>
-                <ls:StateWidget Filename="CharacterChangeAppearance_c.xaml" Layer="HUD"/>
-                <ls:StateWidget Filename="ScreenFade.xaml" Layer="ScreenFade" BlockedLoading="True"/>
-            </ls:State.Widgets> -->
-        </ls:State>
+        <!-- CharacterChangeAppearance: native controller state retained. -->
 
-        <!--STATE: Henchmen -->
-        <ls:State Name = "Henchmen" HideStatesBelow = "True" DisableStatesBelow = "True" IsModal="True" IsModalCameraControlAllowed="True" Layout="Player" Owner="Player" ForceSplitscreen="True">
-            <!-- <ls:State.Widgets>
-                <ls:StateWidget Filename="AlwaysOnTopOverlay.xaml" Layer="MessageBox"/>
-                <ls:StateWidget Filename="Notification_c.xaml" Layer="Notifications"/>
-                <ls:StateWidget Filename="Henchmen_c.xaml" Layer="HUD"/>
-                <ls:StateWidget Filename="ScreenFade.xaml" Layer="ScreenFade" BlockedLoading="True"/>
-            </ls:State.Widgets> -->
-        </ls:State>
+        <!-- Henchmen: native controller state retained. -->
 
         <!-- MOD START - Split into different substates for better mod support -->
         <!--STATE: PlayerHUD-->
@@ -269,5 +253,49 @@
         <ls:State Name = "IUI_HotBar" Layout = "Player" Owner = "Player"/>
         <ls:State Name = "IUI_DragAndDropPreview" Layout = "Player" Owner = "Player"/>
         <!-- MOD END -->
+
+        <!-- Passive feature icons in the active dice roll screen. -->
+        <ls:State Name = "ActiveRoll" ModType="Override" DisableStatesBelow = "True" HideStatesBelow="True" IsModal="True" Layout = "Adaptive" Owner = "Player" ForceSplitscreen="False">
+            <ls:State.Widgets>
+                <ls:StateWidget Filename="ActiveRoll_c.xaml" Layer="PopupPanels"/>
+            </ls:State.Widgets>
+            <ls:State.Events>
+                <ls:StateEvent Name = "OpenMessageBox">
+                    <ls:StateEvent.Actions>
+                        <ls:PushState Name="MessageBox"/>
+                    </ls:StateEvent.Actions>
+                </ls:StateEvent>
+                <ls:StateEvent Name = "CloseWidget">
+                    <ls:StateEvent.Actions>
+                        <ls:RemoveState/>
+                    </ls:StateEvent.Actions>
+                </ls:StateEvent>
+                <ls:StateEvent Name = "OpenTutorial">
+                    <ls:StateEvent.Actions>
+                        <ls:AddSubstate Name="Tutorial"/>
+                    </ls:StateEvent.Actions>
+                </ls:StateEvent>
+                <ls:StateEvent Name = "OpenSelectionFlyOut">
+                    <ls:StateEvent.Actions>
+                        <ls:AddSubstate Name="SelectionFlyOut"/>
+                    </ls:StateEvent.Actions>
+                </ls:StateEvent>
+                <ls:StateEvent Name = "OpenPinnedTooltips">
+                    <ls:StateEvent.Actions>
+                        <ls:AddSubstate Name="PinnedTooltips"/>
+                    </ls:StateEvent.Actions>
+                </ls:StateEvent>
+                <ls:StateEvent Name = "ToggleGameMenu">
+                    <ls:StateEvent.Actions>
+                        <ls:PushState Name="Paused"/>
+                    </ls:StateEvent.Actions>
+                </ls:StateEvent>
+                <ls:StateEvent Name = "IE.ToggleInGameMenu">
+                    <ls:StateEvent.Actions>
+                        <ls:PushState Name="Paused"/>
+                    </ls:StateEvent.Actions>
+                </ls:StateEvent>
+            </ls:State.Events>
+        </ls:State>
     </ls:StateMachine.States>
 </ls:StateMachine>

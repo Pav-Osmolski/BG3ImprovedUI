@@ -16,9 +16,9 @@
     <ls:UIWidget.Resources>
         <ResourceDictionary>
 
-            <!-- <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="../Library/CCLib_c.xaml"/>
-            </ResourceDictionary.MergedDictionaries> -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Library/DVH_ControllerLayouts.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
 
             <System:TimeSpan x:Key="LevelUpShowItemsStartTime">0:0:1.5</System:TimeSpan>
             <Duration x:Key="LevelUpTextAndBannerDuration">0:0:0.4</Duration>
@@ -1702,7 +1702,7 @@ ConverterParameter=0}" Value="True"/>
                                 <Setter TargetName="gameplayPanel" Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate>
-                                            <Control Template="{StaticResource spellPrepTemplate}">
+                                            <Control Template="{StaticResource DVH_BoundedSpellPrepControllerTemplate}">
                                                 <b:Interaction.Triggers>
                                                     <b:EventTrigger EventName="Loaded">
                                                         <ls:SetMoveFocusAction TargetName="CharacterLevelUp_c"/>

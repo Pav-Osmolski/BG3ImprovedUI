@@ -1,0 +1,72 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:b="http://schemas.microsoft.com/xaml/behaviors"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:System="clr-namespace:System;assembly=mscorlib"
+                    xmlns:ls="clr-namespace:ls;assembly=Code"
+                    xmlns:noesis="clr-namespace:NoesisGUIExtensions;assembly=Noesis.GUI.Extensions"
+                    mc:Ignorable="d">
+    <ControlTemplate x:Key="DVH_BoundedSpellPrepControllerTemplate">
+        <DockPanel x:Name="base" DataContext="{Binding SpellPrepare}" MaxHeight="{StaticResource gameplayPanelHeightSplit}">
+
+            <Control Template="{StaticResource setGameplayCameraOffsets}"/>
+
+            <ls:LSScrollViewer Style="{StaticResource gameplayPanelScrollViewerStyle}" ls:ScrollViewerHelper.VerticalScrollOffsetMargin="300">
+                <StackPanel Style="{StaticResource gameplayScrolledStackPanelStyle}">
+            <StackPanel Orientation="Vertical">
+                <TextBlock ls:TextBlockFormatter.SourceText="{Binding Source='h15329947gc691g4323gac0fge3fbcecb92d9', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource PanelHeaderText}"/>
+
+                <StackPanel x:Name="PreparationHelp" Visibility="Collapsed">
+                    <TextBlock x:Name="SelectorStripTitle" ls:TextBlockFormatter.SourceText="{Binding Source='hdbaa56a0gc5e6g4968gb3eag9d5fbcef225e', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource PanelSubHeaderText}" Margin="0,50,0,0"/>
+                    <TextBlock x:Name="PreparedSpellsDescription" ls:TextBlockFormatter.SourceText="{Binding Source='he47d6cc7g50c3g4ab6g9027g2c54a173db29', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource PanelDescriptionText}"/>
+                </StackPanel>
+                <TextBlock x:Name="PreparedSpellsTitle" ls:TextBlockFormatter.SourceText="{Binding Source='hcfab5df8g7913g4193gae43g805a927077a5', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource PanelSubHeaderText}" Margin="0,50,0,0"/>
+                <ItemsControl x:Name="chosenSpells" ItemsSource="{Binding Prepared}" ItemTemplate="{StaticResource removeableSpell}" Style="{StaticResource spellSelectorSpellListStyle}" Width="{Binding ActualWidth, ElementName=base}"/>
+            </StackPanel>
+                    <TextBlock ls:TextBlockFormatter.SourceText="{Binding Source='h60d9fcd7g33e4g4606g8fe9g8f5f25e03847', Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource PanelSubHeaderText}" Margin="0,50,0,0"/>
+                    <ItemsControl x:Name="availableSpellsByLevel" ItemsSource="{Binding SortedItems, ElementName=SortedPreparableSpellGroupsByLevel}" Style="{StaticResource spellSelectorSpellListStyle}" Width="{Binding ActualWidth, ElementName=base}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel IsItemsHost="True" HorizontalAlignment="Center"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type ls:VMSpellReferenceByLevel}">
+                                <StackPanel>
+                                    <b:Interaction.Behaviors>
+                                        <ls:CollectionSortBehavior x:Name="SortedSpellsBySchool" ItemsSource="{Binding Spells}"
+                                                                    Comparer="{Binding DataContext.SpellBySchoolSortComparer, RelativeSource={RelativeSource AncestorType={x:Type ls:UIWidget}}}" />
+                                    </b:Interaction.Behaviors>
+                                    <TextBlock Style="{StaticResource PanelSubHeaderText}" Margin="0,50,0,0">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource ParameterizedTranslatedStringConverter}">
+                                                <Binding Source="hd678d4eeg181fg499dg9e81g2146ab24e03a"/>
+                                                <Binding Path="Level" Converter="{StaticResource DecimalToRomanConverter}"/>
+                                                <Binding Source=""/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <ItemsControl x:Name="availableSpells" ItemsSource="{Binding SortedItems, ElementName=SortedSpellsBySchool}"
+                                                                          ItemTemplate="{StaticResource selectableSpell}"
+                                                                          Style="{StaticResource spellSelectorSpellListStyle}"
+                                                                          Width="{Binding ActualWidth, ElementName=base}"
+                                                                          Margin="-60,0,0,0"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ls:LSScrollViewer>
+        </DockPanel>
+
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding DataContext.CurrentCharacterLevel, RelativeSource={RelativeSource AncestorType={x:Type ls:UIWidget}}, Converter={StaticResource LessThanConverter}, ConverterParameter=5}" Value="True">
+                <Setter TargetName="PreparationHelp" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding SpellPrepare.IsComplete}" Value="False">
+                <Setter TargetName="PreparedSpellsTitle" Property="Foreground" Value="{StaticResource CCTabToDo}"/>
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+</ResourceDictionary>

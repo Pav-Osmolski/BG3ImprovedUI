@@ -23,9 +23,9 @@
     <ls:UIWidget.Resources>
         <ResourceDictionary>
 
-            <!-- <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="../Library/CCLib_c.xaml"/>
-            </ResourceDictionary.MergedDictionaries> -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Library/DVH_ControllerLayouts.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
 
             <!-- Message box to ensure user wants to activate tutorials -->
             <ls:LSMessageBoxData x:Key="MessageBoxTutorialsCheck"
@@ -626,8 +626,8 @@
                                                     <ListBoxItem x:Name="backgroundTab" Tag="background"/>
 
                                                     <!-- MOD START - Add feat selection into CC -->
-                                                    <ListBoxItem x:Name="featTab" Tag="feat" Visibility="{Binding CanSelectFeat, Converter={StaticResource BoolToVisibleConverter}}"/>
-                                                    <ListBoxItem x:Name="featDetailsTab" Tag="featdetails" Visibility="{Binding SelectedFeatDetails.HasFeat, Converter={StaticResource BoolToVisibleConverter}}"/>
+                                                    <ListBoxItem x:Name="featTab" Tag="feat" IsEnabled="{Binding CanSelectFeat}"/>
+                                                    <ListBoxItem x:Name="featDetailsTab" Tag="featdetails" IsEnabled="{Binding SelectedFeatDetails.HasFeat, FallbackValue=False}"/>
                                                     <!-- MOD END -->
 
                                                     <ListBoxItem x:Name="abilityTab" Tag="ability"/>
@@ -1387,7 +1387,7 @@
                                     <Setter TargetName="gameplayPanel" Property="Template">
                                         <Setter.Value>
                                             <ControlTemplate>
-                                                <Control Template="{StaticResource spellPrepTemplate}">
+                                                <Control Template="{StaticResource DVH_BoundedSpellPrepControllerTemplate}">
                                                     <b:Interaction.Triggers>
                                                         <b:EventTrigger EventName="Loaded">
                                                             <ls:SetMoveFocusAction TargetName="CharacterCreation_c"/>

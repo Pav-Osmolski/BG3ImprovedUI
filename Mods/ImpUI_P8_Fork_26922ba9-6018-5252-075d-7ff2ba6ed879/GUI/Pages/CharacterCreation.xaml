@@ -16,9 +16,9 @@
     <ls:UIWidget.Resources>
         <ResourceDictionary>
 
-            <!-- <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="../Library/CCLib_k.xaml"/>
-            </ResourceDictionary.MergedDictionaries> -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Library/DVH_KeyboardLayouts.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
 
             <!-- MOD START - Hide tutorial popup (put in comment to hide) -->
             <!-- Message box to ensure user wants to activate tutorials -->
@@ -637,7 +637,7 @@
 
                         <DataTrigger Binding="{Binding ElementName=gameplayTabs, Path=SelectedItem.Tag}" Value="class">
 
-                            <Setter TargetName="gameplayPanel" Property="Template" Value="{StaticResource classPanelTemplate}"/>
+                            <Setter TargetName="gameplayPanel" Property="Template" Value="{StaticResource DVH_CompactClassPanelTemplate}"/>
 
                         </DataTrigger>
 
@@ -995,7 +995,7 @@
 
                         <DataTrigger Binding="{Binding ElementName=gameplayTabs, Path=SelectedItem.Tag}" Value="spellprep">
 
-                            <Setter TargetName="gameplayPanel" Property="Template" Value="{StaticResource spellPrepTemplate}"/>
+                            <Setter TargetName="gameplayPanel" Property="Template" Value="{StaticResource DVH_BoundedSpellPrepTemplate}"/>
 
                         </DataTrigger>
 
